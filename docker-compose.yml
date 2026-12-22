@@ -1,0 +1,68 @@
+# Local run of the whole system, close to the Azure setup:
+#   web (Next.js) -> api (FastAPI) -> PostgreSQL, with a separate worker for the queue.
+# Settings and secrets come from backend/.env (git-ignored). Only the web app is
+# published on the host; the API and the database stay on the internal network.
+#
+#   docker compose up --build        then open http://localhost:3000
+
+name: cv-review
+
+x-backend: &backend
+  image: cv-review-backend
+  env_file: backend/.env
+  environment:
+    ENVIRONMENT: docker
+    DATABASE_URL: postgresql+psycopg://cvreview:${POSTGRES_PASSWORD:-cvreview-local}@db:5432/cvreview
+    STORAGE_DIR: /data/files
+    RUN_WORKER_IN_PROCESS: "false"
+  volumes:
+    - files:/data/files
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: cvreview
+      POSTGRES_USER: cvreview
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cvreview-local}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cvreview -d cvreview"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  api:
+    <<: *backend
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.worker"]
+    pull_policy: never  # same image as the API, built locally
+    healthcheck:
+      disable: true
+    depends_on:
+      api:
+        condition: service_healthy  # the API creates the tables and the users first
+
+  web:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  files:

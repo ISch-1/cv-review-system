@@ -1,0 +1,623 @@
+{
+  "fields": [
+    {
+      "key": "candidate_name",
+      "label": "Candidate name",
+      "description": "Full name as written in the CV.",
+      "kind": "text"
+    },
+    {
+      "key": "position_title",
+      "label": "Role",
+      "description": "Title of the position the candidate is presented for.",
+      "kind": "text",
+      "source": "position_title"
+    },
+    {
+      "key": "hiring_company",
+      "label": "Hiring company",
+      "description": "The company that is hiring.",
+      "kind": "text",
+      "source": "hiring_company"
+    },
+    {
+      "key": "report_date",
+      "label": "Date",
+      "description": "Date of the report.",
+      "kind": "text",
+      "source": "report_date",
+      "date_format": "%d %B %Y"
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "description": "Phone number as written in the CV, with its country code; the mobile one if there are several.",
+      "kind": "text"
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "description": "E-mail address.",
+      "kind": "text"
+    },
+    {
+      "key": "location",
+      "label": "Location",
+      "description": "Address or place of residence as written in the CV, on one line.",
+      "kind": "text"
+    },
+    {
+      "key": "current_position_title",
+      "label": "Current role",
+      "description": "Title of the current job, or of the most recent one.",
+      "kind": "text"
+    },
+    {
+      "key": "current_company",
+      "label": "Current company",
+      "description": "Company of the current job, or of the most recent one.",
+      "kind": "text"
+    },
+    {
+      "key": "languages",
+      "label": "Languages",
+      "description": "Languages with their level, separated by commas, e.g. 'English (native), French (B2)'.",
+      "kind": "text"
+    },
+    {
+      "key": "interests",
+      "label": "Interests",
+      "description": "Personal interests, separated by commas.",
+      "kind": "text",
+      "missing": "remove_line"
+    },
+    {
+      "key": "career",
+      "label": "Experience",
+      "description": "Employers, in the order of the CV. All positions held at one company go under one item.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "company",
+          "label": "Company",
+          "description": "Company name as written in the CV.",
+          "kind": "text"
+        },
+        {
+          "key": "company_description",
+          "label": "What the company does",
+          "description": "As the CV describes it; null if it does not. Never from general knowledge.",
+          "kind": "text"
+        },
+        {
+          "key": "positions",
+          "label": "Positions",
+          "description": "Positions held at this company, in the order of the CV. Several roles named in one line without dates are one item each, with a null period.",
+          "kind": "list",
+          "missing": "remove_line",
+          "fields": [
+            {
+              "key": "period",
+              "label": "Years",
+              "description": "Years of this position: 'YYYY–YYYY' or 'YYYY–present'. Null if the CV gives no dates for the position itself; never copy the company's.",
+              "kind": "text"
+            },
+            {
+              "key": "title",
+              "label": "Job title",
+              "description": "Job title as written in the CV.",
+              "kind": "text"
+            },
+            {
+              "key": "description",
+              "label": "Responsibilities and results",
+              "description": "Responsibilities and results in the CV's own words, at most four sentences. Null if the CV gives nothing.",
+              "kind": "text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "education",
+      "label": "Education",
+      "description": "Degrees and formal education, in the order of the CV.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "description": "Degree and institution, separated by a comma.",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "key": "courses",
+      "label": "Certifications and courses",
+      "description": "Courses, certifications and training, in the order of the CV.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "description": "Course or certification, and who gives it.",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "key": "boards",
+      "label": "Boards and volunteering",
+      "description": "Board seats, trustee and volunteer roles.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "description": "Role and organisation.",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "key": "additional",
+      "label": "Additional information",
+      "description": "Awards, publications and achievements that belong to no job, briefly.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "description": "The information, briefly.",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "key": "prepared_by",
+      "label": "Prepared by",
+      "description": "The reviewer who prepares the report.",
+      "kind": "text",
+      "source": "prepared_by"
+    }
+  ],
+  "fills": [
+    {
+      "id": "document:1",
+      "slots": [
+        {
+          "field": "candidate_name",
+          "mode": "replace",
+          "match": "[Candidate name]"
+        }
+      ]
+    },
+    {
+      "id": "document:2",
+      "slots": [
+        {
+          "field": "position_title",
+          "mode": "replace",
+          "match": "[Role]"
+        },
+        {
+          "field": "hiring_company",
+          "mode": "replace",
+          "match": "[Company]"
+        }
+      ]
+    },
+    {
+      "id": "document:3",
+      "slots": [
+        {
+          "field": "report_date",
+          "mode": "replace",
+          "match": "[Date]"
+        }
+      ]
+    },
+    {
+      "id": "document:4",
+      "slots": [
+        {
+          "field": "hiring_company",
+          "mode": "replace",
+          "match": "[Company]"
+        }
+      ]
+    },
+    {
+      "id": "document:6",
+      "slots": [
+        {
+          "field": "phone",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "phone"
+    },
+    {
+      "id": "document:7",
+      "slots": [
+        {
+          "field": "email",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "email"
+    },
+    {
+      "id": "document:8",
+      "slots": [
+        {
+          "field": "location",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "location"
+    },
+    {
+      "id": "document:10",
+      "slots": [
+        {
+          "field": "current_position_title",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "current_position_title"
+    },
+    {
+      "id": "document:11",
+      "slots": [
+        {
+          "field": "current_company",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "current_company"
+    },
+    {
+      "id": "document:12",
+      "slots": [
+        {
+          "field": "languages",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "languages"
+    },
+    {
+      "id": "document:13",
+      "slots": [
+        {
+          "field": "interests",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "interests"
+    },
+    {
+      "id": "document:38",
+      "slots": [
+        {
+          "field": "prepared_by",
+          "mode": "replace",
+          "match": "[Reviewer]"
+        }
+      ]
+    },
+    {
+      "id": "header1:0",
+      "slots": [
+        {
+          "field": "candidate_name",
+          "mode": "replace",
+          "match": "[Candidate name]"
+        }
+      ]
+    }
+  ],
+  "repeats": [
+    {
+      "field": "education",
+      "region": [
+        "document:25",
+        "document:26"
+      ],
+      "heading": [
+        "document:24"
+      ],
+      "variants": [
+        {
+          "elements": [
+            {
+              "id": "document:25",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "[Years]"
+                },
+                {
+                  "field": "description",
+                  "mode": "append"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field": "courses",
+      "region": [
+        "document:28",
+        "document:29"
+      ],
+      "heading": [
+        "document:27"
+      ],
+      "variants": [
+        {
+          "elements": [
+            {
+              "id": "document:28",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "[Years]"
+                },
+                {
+                  "field": "description",
+                  "mode": "append"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field": "boards",
+      "region": [
+        "document:31",
+        "document:32"
+      ],
+      "heading": [
+        "document:30"
+      ],
+      "variants": [
+        {
+          "elements": [
+            {
+              "id": "document:31",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "[Years]"
+                },
+                {
+                  "field": "description",
+                  "mode": "append"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field": "additional",
+      "region": [
+        "document:34",
+        "document:35"
+      ],
+      "heading": [
+        "document:33"
+      ],
+      "variants": [
+        {
+          "elements": [
+            {
+              "id": "document:34",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "[Years]"
+                },
+                {
+                  "field": "description",
+                  "mode": "append"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field": "career",
+      "heading": [
+        "document:14"
+      ],
+      "region": [
+        "document:15",
+        "document:16",
+        "document:17",
+        "document:18",
+        "document:19",
+        "document:20",
+        "document:21",
+        "document:22",
+        "document:23"
+      ],
+      "variants": [
+        {
+          "when": [
+            {
+              "field": "positions",
+              "op": "count_eq",
+              "value": 1
+            }
+          ],
+          "elements": [
+            {
+              "id": "document:21",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "[Years]"
+                },
+                {
+                  "field": "positions.0.title",
+                  "mode": "replace",
+                  "match": "[Job title]"
+                },
+                {
+                  "field": "company",
+                  "mode": "replace",
+                  "match": "[Company]"
+                }
+              ]
+            },
+            {
+              "id": "document:22",
+              "slots": [
+                {
+                  "field": "company_description",
+                  "mode": "replace",
+                  "match": "[What the company does]"
+                }
+              ]
+            },
+            {
+              "id": "document:23",
+              "slots": [
+                {
+                  "field": "positions.0.description",
+                  "mode": "replace",
+                  "match": "[Responsibilities and results]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "id": "document:15",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "[Years]"
+                },
+                {
+                  "field": "company",
+                  "mode": "replace",
+                  "match": "[Company]"
+                }
+              ]
+            },
+            {
+              "id": "document:16",
+              "slots": [
+                {
+                  "field": "company_description",
+                  "mode": "replace",
+                  "match": "[What the company does]"
+                }
+              ]
+            },
+            {
+              "type": "repeat",
+              "field": "positions",
+              "region": [
+                "document:17",
+                "document:18",
+                "document:19",
+                "document:20"
+              ],
+              "variants": [
+                {
+                  "elements": [
+                    {
+                      "id": "document:17",
+                      "slots": [
+                        {
+                          "field": "period",
+                          "mode": "replace",
+                          "match": "[Years]"
+                        },
+                        {
+                          "field": "title",
+                          "mode": "replace",
+                          "match": "[Job title]"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "document:18",
+                      "slots": [
+                        {
+                          "field": "description",
+                          "mode": "replace",
+                          "match": "[Responsibilities and results]"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "remove": [],
+  "notes": [
+    "Written by hand as a reference for the tests and the evaluation."
+  ]
+}

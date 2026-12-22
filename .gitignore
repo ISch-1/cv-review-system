@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Candidate CVs are personal data: never commit them
+samples/
+**/samples/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local runtime data
+backend/var/
+
+# Node
+node_modules/
+.next/
+out/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Evaluation output (generated)
+backend/evals/out/
+
+# TypeScript build cache
+*.tsbuildinfo

@@ -1,0 +1,55 @@
+[project]
+name = "cv-review"
+version = "0.1.0"
+description = "Reads CVs and writes candidate reports in your own Word template"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "sqlalchemy>=2.0.30",
+    "psycopg[binary]>=3.2",
+    "python-multipart>=0.0.9",
+    "python-docx>=1.1",
+    "lxml>=5.2",
+    "pymupdf>=1.24",
+    "openai>=1.60",
+    "azure-storage-blob>=12.20",
+    "azure-identity>=1.17",
+    "pyjwt>=2.9",
+    "argon2-cffi>=23.1",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "httpx>=0.27",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File"]
+
+[tool.ruff.lint.per-file-ignores]
+# Test data (synthetic CVs, hand-written interpretations) reads better unwrapped.
+"evals/cases.py" = ["E501"]
+"tests/*" = ["E501"]

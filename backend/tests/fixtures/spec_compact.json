@@ -1,0 +1,551 @@
+{
+  "fields": [
+    {
+      "key": "candidate_name",
+      "label": "Candidate name",
+      "description": "Full name as written in the CV.",
+      "kind": "text"
+    },
+    {
+      "key": "position_title",
+      "label": "Role",
+      "description": "Title of the position the candidate is presented for.",
+      "kind": "text",
+      "source": "position_title"
+    },
+    {
+      "key": "hiring_company",
+      "label": "Hiring company",
+      "description": "The company that is hiring.",
+      "kind": "text",
+      "source": "hiring_company"
+    },
+    {
+      "key": "report_date",
+      "label": "Date",
+      "description": "Date of the report.",
+      "kind": "text",
+      "source": "report_date",
+      "date_format": "%B %Y"
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "description": "Mobile phone.",
+      "kind": "text"
+    },
+    {
+      "key": "second_phone",
+      "label": "Second phone",
+      "description": "Another phone number, if any.",
+      "kind": "text"
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "description": "E-mail address.",
+      "kind": "text"
+    },
+    {
+      "key": "location",
+      "label": "Location",
+      "description": "Address or place of residence.",
+      "kind": "text"
+    },
+    {
+      "key": "work_permit",
+      "label": "Work permit",
+      "description": "Work permit or visa, if the CV states it.",
+      "kind": "text",
+      "missing": "remove_line"
+    },
+    {
+      "key": "languages",
+      "label": "Languages",
+      "description": "Languages with their level, separated by commas.",
+      "kind": "text"
+    },
+    {
+      "key": "education",
+      "label": "Education",
+      "description": "Oldest first.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "description": "Degree and institution, separated by a comma.",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "key": "courses",
+      "label": "Certifications and courses",
+      "description": "Oldest first.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "description": "Course or certification, and who gives it.",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "key": "boards",
+      "label": "Boards and volunteering",
+      "description": "Oldest first.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "description": "Role and organisation.",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "key": "career",
+      "label": "Experience",
+      "description": "Employers, oldest first. All positions held at one company go under one item.",
+      "kind": "list",
+      "missing": "remove_line",
+      "fields": [
+        {
+          "key": "period",
+          "label": "Years",
+          "description": "Years only: 'YYYY–YYYY', one year alone, or 'YYYY–present' while it continues. Null if not given.",
+          "kind": "text"
+        },
+        {
+          "key": "company",
+          "label": "Company",
+          "description": "Company name as written in the CV.",
+          "kind": "text"
+        },
+        {
+          "key": "company_description",
+          "label": "What the company does",
+          "description": "As the CV describes it; null if it does not. Never from general knowledge.",
+          "kind": "text"
+        },
+        {
+          "key": "positions",
+          "label": "Positions",
+          "description": "Positions held at this company, in the order of the CV. Several roles named in one line without dates are one item each, with a null period.",
+          "kind": "list",
+          "missing": "remove_line",
+          "fields": [
+            {
+              "key": "period",
+              "label": "Years",
+              "description": "Years of this position: 'YYYY–YYYY' or 'YYYY–present'. Null if the CV gives no dates for the position itself; never copy the company's.",
+              "kind": "text"
+            },
+            {
+              "key": "title",
+              "label": "Job title",
+              "description": "Job title as written in the CV.",
+              "kind": "text"
+            },
+            {
+              "key": "description",
+              "label": "Responsibilities and results",
+              "description": "Responsibilities and results in the CV's own words, at most four sentences. Null if the CV gives nothing.",
+              "kind": "text"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fills": [
+    {
+      "id": "document:1",
+      "slots": [
+        {
+          "field": "candidate_name",
+          "mode": "replace",
+          "match": "Robin Ashdown"
+        }
+      ]
+    },
+    {
+      "id": "document:2",
+      "slots": [
+        {
+          "field": "position_title",
+          "mode": "replace",
+          "match": "Operations Director"
+        }
+      ]
+    },
+    {
+      "id": "document:3",
+      "slots": [
+        {
+          "field": "hiring_company",
+          "mode": "replace",
+          "match": "Halden Labs"
+        }
+      ]
+    },
+    {
+      "id": "document:4",
+      "slots": [
+        {
+          "field": "report_date",
+          "mode": "replace",
+          "match": "March 2025"
+        }
+      ]
+    },
+    {
+      "id": "document:5",
+      "slots": [
+        {
+          "field": "hiring_company",
+          "mode": "replace",
+          "match": "Halden Labs"
+        }
+      ]
+    },
+    {
+      "id": "document:7",
+      "slots": [
+        {
+          "field": "phone",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "phone"
+    },
+    {
+      "id": "document:8",
+      "slots": [
+        {
+          "field": "second_phone",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "second_phone"
+    },
+    {
+      "id": "document:9",
+      "slots": [
+        {
+          "field": "email",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "email"
+    },
+    {
+      "id": "document:10",
+      "slots": [
+        {
+          "field": "location",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "location"
+    },
+    {
+      "id": "document:11",
+      "slots": [
+        {
+          "field": "work_permit",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "work_permit"
+    },
+    {
+      "id": "document:12",
+      "slots": [
+        {
+          "field": "languages",
+          "mode": "append"
+        }
+      ],
+      "primary_field": "languages"
+    },
+    {
+      "id": "header1:0",
+      "slots": [
+        {
+          "field": "candidate_name",
+          "mode": "replace",
+          "match": "Robin Ashdown"
+        }
+      ]
+    }
+  ],
+  "repeats": [
+    {
+      "field": "education",
+      "region": [
+        "document:14",
+        "document:15"
+      ],
+      "heading": [
+        "document:13"
+      ],
+      "variants": [
+        {
+          "elements": [
+            {
+              "id": "document:15",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "YYYY–YYYY"
+                },
+                {
+                  "field": "description",
+                  "mode": "append"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field": "courses",
+      "region": [
+        "document:17",
+        "document:18"
+      ],
+      "heading": [
+        "document:16"
+      ],
+      "variants": [
+        {
+          "elements": [
+            {
+              "id": "document:18",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "YYYY"
+                },
+                {
+                  "field": "description",
+                  "mode": "append"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field": "boards",
+      "region": [
+        "document:20",
+        "document:21"
+      ],
+      "heading": [
+        "document:19"
+      ],
+      "variants": [
+        {
+          "elements": [
+            {
+              "id": "document:20",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "YYYY–YYYY"
+                },
+                {
+                  "field": "description",
+                  "mode": "append"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "field": "career",
+      "heading": [
+        "document:22"
+      ],
+      "region": [
+        "document:24",
+        "document:25",
+        "document:26",
+        "document:27",
+        "document:28",
+        "document:29",
+        "document:30",
+        "document:31",
+        "document:32"
+      ],
+      "variants": [
+        {
+          "when": [
+            {
+              "field": "positions",
+              "op": "count_eq",
+              "value": 1
+            }
+          ],
+          "elements": [
+            {
+              "id": "document:30",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "YYYY–YYYY"
+                },
+                {
+                  "field": "positions.0.title",
+                  "mode": "replace",
+                  "match": "Job title"
+                },
+                {
+                  "field": "company",
+                  "mode": "replace",
+                  "match": "Company name"
+                }
+              ]
+            },
+            {
+              "id": "document:31",
+              "slots": [
+                {
+                  "field": "company_description",
+                  "mode": "replace",
+                  "match": "What the company does"
+                }
+              ]
+            },
+            {
+              "id": "document:32",
+              "slots": [
+                {
+                  "field": "positions.0.description",
+                  "mode": "replace",
+                  "match": "Responsibilities and results"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "elements": [
+            {
+              "id": "document:24",
+              "slots": [
+                {
+                  "field": "period",
+                  "mode": "replace",
+                  "match": "YYYY–YYYY"
+                },
+                {
+                  "field": "company",
+                  "mode": "replace",
+                  "match": "Company name"
+                }
+              ]
+            },
+            {
+              "id": "document:25",
+              "slots": [
+                {
+                  "field": "company_description",
+                  "mode": "replace",
+                  "match": "What the company does"
+                }
+              ]
+            },
+            {
+              "type": "repeat",
+              "field": "positions",
+              "region": [
+                "document:26",
+                "document:27",
+                "document:28",
+                "document:29"
+              ],
+              "variants": [
+                {
+                  "elements": [
+                    {
+                      "id": "document:26",
+                      "slots": [
+                        {
+                          "field": "period",
+                          "mode": "replace",
+                          "match": "YYYY–YYYY"
+                        },
+                        {
+                          "field": "title",
+                          "mode": "replace",
+                          "match": "Job title"
+                        },
+                        {
+                          "field": "company",
+                          "mode": "replace",
+                          "match": "Company name"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "document:27",
+                      "slots": [
+                        {
+                          "field": "description",
+                          "mode": "replace",
+                          "match": "Responsibilities and results"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "remove": [
+    "document:23"
+  ],
+  "notes": [
+    "Written by hand as a reference for the tests."
+  ]
+}

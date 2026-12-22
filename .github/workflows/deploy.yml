@@ -1,0 +1,85 @@
+name: Deploy to Azure
+
+# Every push to main that passes CI is built and released. Images are built here, pushed to
+# Azure Container Registry and tagged with the commit, so any earlier commit can be released
+# again (see "Rolling back" in the README).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Image tag (commit) to deploy; empty builds the current commit"
+        required: false
+
+permissions:
+  id-token: write   # OIDC sign-in to Azure: no Azure password is stored in GitHub
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+  PREFIX: ${{ vars.APP_PREFIX || 'cvreview' }}
+  WEB_FOLDER: ${{ vars.WEB_FOLDER || 'frontend' }}
+
+jobs:
+  deploy:
+    # Runs only once Azure is set up (infra/setup-github-deploy.ps1 sets this variable).
+    if: >-
+      vars.AZURE_RESOURCE_GROUP != '' &&
+      (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Choose the image tag
+        id: tag
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"; echo "build=false" >> "$GITHUB_OUTPUT"
+          else echo "tag=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"; echo "build=true" >> "$GITHUB_OUTPUT"; fi
+          echo "registry=$(az acr list -g "$RESOURCE_GROUP" --query '[0].name' -o tsv)" >> "$GITHUB_OUTPUT"
+
+      # Built on this runner: "az acr build" is blocked on free-credit subscriptions.
+      - name: Build and push the images
+        if: steps.tag.outputs.build == 'true'
+        env:
+          REGISTRY: ${{ steps.tag.outputs.registry }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          az acr login -n "$REGISTRY"
+          server=$(az acr show -n "$REGISTRY" --query loginServer -o tsv)
+          docker build -t "$server/backend:$TAG" backend
+          docker build -t "$server/web:$TAG" "$WEB_FOLDER"
+          docker push "$server/backend:$TAG"
+          docker push "$server/web:$TAG"
+
+      - name: Release
+        run: |
+          server=$(az acr show -n ${{ steps.tag.outputs.registry }} --query loginServer -o tsv)
+          tag=${{ steps.tag.outputs.tag }}
+          az containerapp update -g "$RESOURCE_GROUP" -n "$PREFIX-api" --image "$server/backend:$tag" -o none
+          az containerapp update -g "$RESOURCE_GROUP" -n "$PREFIX-worker" --image "$server/backend:$tag" -o none
+          az containerapp update -g "$RESOURCE_GROUP" -n "$PREFIX-web" --image "$server/web:$tag" -o none
+
+      - name: Health check
+        run: |
+          fqdn=$(az containerapp show -g "$RESOURCE_GROUP" -n "$PREFIX-web" --query properties.configuration.ingress.fqdn -o tsv)
+          for i in $(seq 1 30); do
+            if curl -fsS "https://$fqdn/api/health" > /dev/null; then echo "Healthy: https://$fqdn"; exit 0; fi
+            sleep 10
+          done
+          echo "The new version did not become healthy" >&2; exit 1
